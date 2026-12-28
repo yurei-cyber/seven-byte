@@ -54,6 +54,62 @@ jobs:
           p.write_text(s)
           print('LINE links:', s.count(line))
           PY
+      - name: Fix critical honesty and SEO items
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/yurei-cyber/seven-byte/main/public/images/workshop-hero.jpg -o dist/og.jpg
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('dist/index.html'); s=p.read_text()
+          R=[
+          ('>40+<','>浜松<'),('>JP/PT/EN<','>JP/PT<'),
+          ('var WEEKLY_SLOTS_LEFT = 2;','var WEEKLY_SLOTS_LEFT = 0;'),
+          ('<span data-i18n-slots>','<span data-i18n-slots style="display:none">'),
+          ('<p class="mt-5 text-xs text-white/45" data-i18n-slots>','<p class="mt-5 text-xs text-white/45" data-i18n-slots style="display:none">'),
+          ('15分ヒアリング予約','LINE / WhatsAppで相談'),
+          ("bookingCta: 'Agendar briefing 15 min'","bookingCta: 'Falar no LINE / WhatsApp'"),
+          ("bookingCta: 'Book 15-min briefing'","bookingCta: 'Chat on LINE / WhatsApp'"),
+          ("statSites: '公開サイト / LP'","statSites: '拠点・訪問対応エリア'"),
+          ("statSites: 'Sites / LPs no ar'","statSites: 'Base e área de visita'"),
+          ("statSites: 'Sites / LPs launched'","statSites: 'Based in / visit area'"),
+          ("statLang: '地元＋国際のお客様対応'","statLang: '日本語・ポルトガル語対応'"),
+          ("statLang: 'Clientes locais e internacionais'","statLang: 'Atendimento em japonês e português'"),
+          ("statLang: 'Local + international customers'","statLang: 'Japanese / Portuguese support'"),
+          ("t1Quote: '「車検の問い合わせがLINEで増えた。スマホでも見やすくて助かります。」'","t1Quote: '浜松の美容サロン向けに、メニュー・料金・予約導線をスマホで見やすく整理したサイトを公開中です。'"),
+          ("t1Name: '高橋様 · 浜松市 車検整備'","t1Name: '実例 · Shalom Nails Spa（浜松）'"),
+          ("t2Quote: '「日・葡・英で切り替えできるので、外国人のお客様にも説明しやすい。」'","t2Quote: '車検・整備工場向けデモで、料金表とLINE導線の置き方をそのまま確認できます。'"),
+          ("t2Name: 'Oliveira様 · 磐田市 美容サロン'","t2Name: 'デモ · 車検・整備工場'"),
+          ("t3Quote: '「見積シミュレーター付きで、相談の質が上がった。納品も早かった。」'","t3Quote: 'このページのシミュレーター自体が実物です。選ぶだけで概算がLINE / WhatsAppに送れます。'"),
+          ("t3Name: '鈴木様 · 静岡県 住宅リフォーム'","t3Name: '実演 · 見積シミュレーター'"),
+          ("t1Quote: '“Aumentaram os contatos de shaken pelo LINE. No celular ficou bem claro.”'","t1Quote: 'Site no ar para um salão em Hamamatsu, com menu, preços e caminho de reserva claros no celular.'"),
+          ("t1Name: 'Takahashi · Oficina / shaken, Hamamatsu'","t1Name: 'Caso real · Shalom Nails Spa (Hamamatsu)'"),
+          ("t2Quote: '“Com JP/PT/EN, fica fácil explicar para clientes estrangeiros.”'","t2Quote: 'Demo para oficina de shaken mostrando tabela de preços e botão de LINE na primeira tela.'"),
+          ("t2Name: 'Oliveira · Salão, Iwata'","t2Name: 'Demo · Oficina / shaken'"),
+          ("t3Quote: '“O simulador melhorou a qualidade dos orçamentos. Entrega rápida.”'","t3Quote: 'O simulador desta página é o produto real: escolhe e a estimativa vai pro LINE / WhatsApp.'"),
+          ("t3Name: 'Suzuki · Reformas, Shizuoka'","t3Name: 'Demonstração · Simulador de orçamento'"),
+          ("t1Quote: '“Shaken inquiries increased on LINE. Much clearer on mobile.”'","t1Quote: 'Live site for a Hamamatsu beauty salon, with menu, prices and booking path clear on mobile.'"),
+          ("t1Name: 'Takahashi · Auto shop, Hamamatsu'","t1Name: 'Real case · Shalom Nails Spa (Hamamatsu)'"),
+          ("t2Quote: '“JP/PT/EN switching makes it easy with international clients.”'","t2Quote: 'Auto-shop demo showing price table and LINE contact on the first screen.'"),
+          ("t2Name: 'Oliveira · Beauty salon, Iwata'","t2Name: 'Demo · Auto shop / shaken'"),
+          ("t3Quote: '“The quote simulator improved lead quality. Fast delivery too.”'","t3Quote: 'The simulator on this page is the real product: pick options and send the estimate to LINE / WhatsApp.'"),
+          ("t3Name: 'Suzuki · Home remodeling, Shizuoka'","t3Name: 'Live demo · Quote simulator'"),
+          ('※内容・ページ構成により変動します。お見積もりは無料です。','※表示価格は税別です。内容・ページ構成により変動します。お見積もりは無料です。'),
+          ('※O valor varia conforme o conteúdo e a estrutura das páginas. Orçamento gratuito.','※Preços sem imposto (税別). O valor varia conforme o escopo. Orçamento gratuito.'),
+          ('※Prices vary by content and page structure. Quotes are free.','※Prices exclude tax. Final price varies by scope. Quotes are free.'),
+          ]
+          for a,b in R:
+              s=s.replace(a,b)
+          s=s.replace('>公開サイト / LP<','>拠点・訪問対応エリア<').replace('>地元＋国際のお客様対応<','>日本語・ポルトガル語対応<')
+          s=s.replace('「車検の問い合わせがLINEで増えた。スマホでも見やすくて助かります。」','浜松の美容サロン向けに、メニュー・料金・予約導線をスマホで見やすく整理したサイトを公開中です。')
+          s=s.replace('高橋様 · 浜松市 車検整備','実例 · Shalom Nails Spa（浜松）')
+          s=s.replace('「日・葡・英で切り替えできるので、外国人のお客様にも説明しやすい。」','車検・整備工場向けデモで、料金表とLINE導線の置き方をそのまま確認できます。')
+          s=s.replace('Oliveira様 · 磐田市 美容サロン','デモ · 車検・整備工場')
+          s=s.replace('「見積シミュレーター付きで、相談の質が上がった。納品も早かった。」','このページのシミュレーター自体が実物です。選ぶだけで概算がLINE / WhatsAppに送れます。')
+          s=s.replace('鈴木様 · 静岡県 住宅リフォーム','実演 · 見積シミュレーター')
+          og='<meta property="og:locale" content="ja_JP" />'
+          s=s.replace(og, og+'\n  <meta property="og:url" content="https://sevenbyte.jp/" />\n  <meta property="og:image" content="https://sevenbyte.jp/og.jpg" />\n  <link rel="canonical" href="https://sevenbyte.jp/" />',1)
+          p.write_text(s)
+          print('fake left:', any(x in s for x in ['40+','高橋様','Oliveira様','鈴木様']))
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
