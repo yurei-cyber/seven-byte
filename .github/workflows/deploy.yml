@@ -27,6 +27,35 @@ jobs:
           echo "sevenbyte.jp" > dist/CNAME
           touch dist/.nojekyll
           printf "User-agent: *\nAllow: /\n" > dist/robots.txt
+      - name: Configure LINE link
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('dist/index.html')
+          s = p.read_text()
+          line = 'https://line.me/ti/p/zKg6jYTNEc'
+          hero_wa = """            <a href="https://wa.me/817022275634" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl border border-ink/15 bg-white px-6 py-3.5 text-sm font-semibold text-ink transition hover:border-royal hover:text-royal" data-i18n="heroCtaSecondary">
+              WhatsAppで相談
+            </a>"""
+          hero_line = hero_wa + f"""
+            <a href="{line}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl bg-linegreen px-6 py-3.5 text-sm font-semibold text-white transition hover:brightness-95">LINEで相談</a>"""
+          assert hero_wa in s
+          s = s.replace(hero_wa, hero_line, 1)
+          mob_wa = '<a href="https://wa.me/817022275634" target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 items-center justify-center rounded-xl bg-whatsapp px-3 py-3 text-sm font-semibold text-white" data-i18n="heroCtaSecondary">WhatsAppで相談</a>'
+          assert mob_wa in s
+          s = s.replace(mob_wa, mob_wa + f'\n      <a href="{line}" target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 items-center justify-center rounded-xl bg-linegreen px-3 py-3 text-sm font-semibold text-white">LINE</a>', 1)
+          s = s.replace('<button id="lineBtn" type="button"', f'<a id="lineBtn" href="{line}" target="_blank" rel="noopener noreferrer"', 1)
+          s = s.replace('<span data-i18n="btnLine">LINE用にコピー</span>\n              </button>', '<span data-i18n="btnLine">LINEで相談する</span>\n              </a>', 1)
+          s = s.replace("btnLine: 'LINE用にコピー'", "btnLine: 'LINEで相談する'")
+          s = s.replace("btnLine: 'Copiar para LINE'", "btnLine: 'Falar no LINE'")
+          s = s.replace("btnLine: 'Copy for LINE'", "btnLine: 'Chat on LINE'")
+          s = s.replace("lineHint: 'LINE: 070-2227-5634 に貼り付けて送信'", "lineHint: 'LINEが開きます。そのままご相談ください'")
+          s = s.replace("lineHint: 'Cole e envie no LINE: 070-2227-5634'", "lineHint: 'Abre o LINE para conversar'")
+          s = s.replace("lineHint: 'Paste and send on LINE: 070-2227-5634'", "lineHint: 'Opens LINE to chat'")
+          s = s.replace('>LINE: 070-2227-5634 に貼り付けて送信<', '>LINEが開きます。そのままご相談ください<')
+          p.write_text(s)
+          print('LINE links:', s.count(line))
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
