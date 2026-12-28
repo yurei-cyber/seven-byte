@@ -154,6 +154,17 @@ jobs:
           p.write_text(s)
           print('analytics installed:', 'bffd3fba321f4a04afc5953e3a8accc1' in s)
           PY
+      - name: Install Google Search Console verification
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('dist/index.html'); s=p.read_text()
+          tag='<meta name="google-site-verification" content="lElbrFPHHBQUhTE8k46TCoFL0O58XHJ9ttqmu4yvw9o" />'
+          if 'google-site-verification' not in s:
+              s=s.replace('</head>', '  '+tag+'\n</head>',1)
+          p.write_text(s)
+          print('gsc tag installed:', 'lElbrFPHHBQUhTE8k46TCoFL0O58XHJ9ttqmu4yvw9o' in s)
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
