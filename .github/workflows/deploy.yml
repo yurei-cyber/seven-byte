@@ -143,6 +143,17 @@ jobs:
           </urlset>
           XML
           echo "Sitemap: https://sevenbyte.jp/sitemap.xml" >> dist/robots.txt
+      - name: Install Cloudflare Web Analytics
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('dist/index.html'); s=p.read_text()
+          snippet="""<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bffd3fba321f4a04afc5953e3a8accc1"}'></script><!-- End Cloudflare Web Analytics -->"""
+          if 'cloudflareinsights' not in s:
+              s=s.replace('</body>', snippet+'\n</body>',1)
+          p.write_text(s)
+          print('analytics installed:', 'bffd3fba321f4a04afc5953e3a8accc1' in s)
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
