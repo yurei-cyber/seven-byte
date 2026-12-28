@@ -18,13 +18,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
+      - name: Fetch landing page source
+        run: |
+          git clone --depth 1 --branch cursor/keep-landing-only-ba08 https://github.com/Yurei659/seven-byte.git /tmp/landing-src
+          mkdir -p dist
+          cp /tmp/landing-src/public/landing/index.html dist/index.html
+          cp /tmp/landing-src/public/favicon.ico dist/favicon.ico || true
+          echo "sevenbyte.jp" > dist/CNAME
+          touch dist/.nojekyll
+          printf "User-agent: *\nAllow: /\n" > dist/robots.txt
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
