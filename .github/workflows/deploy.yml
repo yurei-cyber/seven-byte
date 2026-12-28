@@ -110,6 +110,39 @@ jobs:
           p.write_text(s)
           print('fake left:', any(x in s for x in ['40+','高橋様','Oliveira様','鈴木様']))
           PY
+      - name: Sales improvements package
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p=pathlib.Path('dist/index.html'); s=p.read_text()
+          s=re.sub(r'(<footer class="mt-4 text-sm font-semibold text-ink" data-i18n="t1Name">.*?</footer>)', r'\1\n            <a href="https://yurei-cyber.github.io/shalom-nails/" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex text-sm font-semibold text-royal hover:underline">サイトを見る →</a>', s, count=1, flags=re.S)
+          s=s.replace('任意の保守プランのみ別途となります。','任意の保守プラン（月額¥5,000〜¥15,000・税別）のみ別途となります。')
+          s=s.replace('planos opcionais de suporte ficam à parte','plano opcional de manutenção (¥5.000–¥15.000/mês, sem imposto) fica à parte')
+          s=s.replace('optional support plans are separate','optional maintenance plan (¥5,000–¥15,000/month, excl. tax) is separate')
+          s=s.replace('<p class="text-sm text-slateText/50">© 2026 Seven Byte. All rights reserved.</p>', '<div class="text-sm text-slateText/50"><p>Seven Byte（個人事業主）· 浜松・掛川・袋井エリア対応</p><p class="mt-1"><a class="hover:underline" href="/privacy.html">プライバシーポリシー</a> · © 2026 Seven Byte</p></div>',1)
+          p.write_text(s)
+          print('shalom', 'shalom-nails' in s, 'privacy', '/privacy.html' in s)
+          PY
+          cat > dist/privacy.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>プライバシーポリシー | Seven Byte</title></head>
+          <body style="font-family:sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.8;color:#1e293b">
+          <h1>プライバシーポリシー</h1>
+          <p>Seven Byte（個人事業主、浜松・掛川・袋井エリア）は、お問い合わせの際にご提供いただく氏名・連絡先・ご相談内容を、お見積もりとご連絡の目的にのみ使用します。</p>
+          <p>取得した情報を、本人の同意なく第三者に提供することはありません。LINE・WhatsAppでのやり取りは各サービスの規約に基づきます。</p>
+          <p>お問い合わせ: 電話 / WhatsApp 070-2227-5634</p>
+          <p><a href="/">← Seven Byte トップへ戻る</a></p>
+          </body></html>
+          HTML
+          cat > dist/sitemap.xml <<'XML'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+            <url><loc>https://sevenbyte.jp/</loc></url>
+            <url><loc>https://sevenbyte.jp/privacy.html</loc></url>
+          </urlset>
+          XML
+          echo "Sitemap: https://sevenbyte.jp/sitemap.xml" >> dist/robots.txt
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
