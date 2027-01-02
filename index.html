@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M18 16h28l-16 32h-9l13-24H18z' fill='%23f2b04a'/%3E%3Ccircle cx='47' cy='47' r='4' fill='%235fd4e6'/%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Seven Byte","url":"https://sevenbyte.jp/","telephone":"+81-70-2227-5634","areaServed":["浜松市","掛川市","磐田市","袋井市"],"description":"地元のお店のためのホームページと小さなシステム制作。日本語・ポルトガル語対応。"}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Seven Byte","url":"https://sevenbyte.jp/","telephone":"+81-70-2227-5634","areaServed":["浜松市","掛川市","磐田市","袋井市"],"description":"地元のお店のためのホームページと小さなシステム制作。ご相談は日本語・ポルトガル語対応。サイトは日本語・ポルトガル語・英語版を選択可。"}
 </script>
 <meta name="description" content="浜松・掛川の地元のお店のためのホームページと小さなシステム制作。制作費50,000円〜（税別）、または制作費0円＋月額9,800円（税別）×12ヶ月契約。">
 <style>
@@ -46,8 +46,8 @@ a{color:inherit;text-decoration:none}
 .lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(11,18,32,.72);backdrop-filter:blur(6px)}
 .lang-toggle button{appearance:none;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:11px;font-weight:800;padding:0 11px;height:36px;cursor:pointer}
 .lang-toggle button[aria-pressed="true"]{background:var(--amber);color:#2a1a05}
-html[lang="pt"] .copy h1{font-size:clamp(29px,8.2vw,72px)}
-html[lang="pt"] .copy h1 .hl{white-space:normal}
+html[lang="pt"],html[lang="en"] .copy h1,html[lang="en"] .copy h1{font-size:clamp(29px,8.2vw,72px)}
+html[lang="pt"],html[lang="en"] .copy h1 .hl,html[lang="en"] .copy h1 .hl{white-space:normal}
 .demo-cards{display:grid;gap:16px;margin-top:32px}
 @media(min-width:760px){.demo-cards{grid-template-columns:repeat(3,1fr)}}
 .demo-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;width:100%}
@@ -206,7 +206,7 @@ body{font-size:16px;overflow-x:hidden}
 section{padding:var(--sec-y) var(--pad-x);scroll-margin-top:88px}
 main section+section{padding-top:calc(var(--sec-y)*.72)}
 h2{text-wrap:balance;word-break:keep-all;line-break:strict;line-height:1.25;letter-spacing:.005em}
-html[lang="pt"] h2{word-break:normal;overflow-wrap:break-word}
+html[lang="pt"],html[lang="en"] h2{word-break:normal;overflow-wrap:break-word}
 .lead{font-size:15.5px;line-height:1.75;text-wrap:pretty}
 .sec-kicker,.kicker{font-size:11.5px;letter-spacing:.18em;line-height:1.5;text-wrap:balance}
 .demo-bar{min-height:var(--bar-h);display:flex;align-items:center;justify-content:center;line-height:1.35}
@@ -232,10 +232,10 @@ a,button{-webkit-tap-highlight-color:transparent}
 .stage{top:calc(var(--bar-h) + 84px);padding:0 var(--pad-x)}
 @media(min-width:760px){.stage{top:calc(var(--bar-h) + 92px)}}
 .copy h1{text-wrap:balance}
-html[lang="pt"] .copy h1{font-size:clamp(27px,7.6vw,64px);letter-spacing:-.01em;line-height:1.22}
-html[lang="pt"] .copy h1 .hl{white-space:nowrap}
+html[lang="pt"],html[lang="en"] .copy h1{font-size:clamp(27px,7.6vw,64px);letter-spacing:-.01em;line-height:1.22}
+html[lang="pt"],html[lang="en"] .copy h1 .hl{white-space:nowrap}
 .copy .sub{max-width:36em}
-html[lang="pt"] .copy .sub{word-break:normal}
+html[lang="pt"],html[lang="en"] .copy .sub{word-break:normal}
 .copy .cta-row,.final .cta-row{gap:10px}
 .copy .cta-row .pill,.final .cta-row .pill{flex:0 1 auto}
 @media(max-width:640px){
@@ -289,6 +289,23 @@ html[lang="pt"] .copy .sub{word-break:normal}
 footer{padding:36px var(--pad-x) calc(132px + env(safe-area-inset-bottom));line-height:1.7}
 .float-stack{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));gap:8px}
 .float-stack a{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:12px 20px}
+
+/* ===== melhorias 2027-01-03: demo grátis, inclusos, comparativo ===== */
+.pill.demo-btn{background:var(--amber);color:#2a1a05;border:1px solid var(--amber)}
+.plan .inc-t{margin-top:22px;font-size:13px;font-weight:900;letter-spacing:.06em;color:var(--gold)}
+.plan ul.included{margin:12px 0 0;list-style:none;display:grid;gap:8px}
+.plan ul.included li{padding-left:26px;position:relative;line-height:1.6}
+.plan ul.included li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:900}
+.quiz{background:var(--card);border:1px solid rgba(242,176,74,.55);border-radius:var(--radius);padding:28px 22px;margin-top:32px}
+@media(min-width:760px){.quiz{padding:34px}}
+.quiz .sim-q{margin-top:26px;padding-top:24px;border-top:1px solid rgba(250,245,236,.1)}
+.quiz .sim-q:first-of-type{margin-top:6px;padding-top:0;border-top:0}
+.cmp-wrap{margin-top:32px;overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+table.cmp{width:100%;min-width:600px;border-collapse:collapse;font-size:14px}
+table.cmp th,table.cmp td{padding:14px 16px;text-align:left;vertical-align:top;border-top:1px solid rgba(250,245,236,.1);line-height:1.6;color:var(--ink2)}
+table.cmp thead th{border-top:0;color:var(--ink);font-weight:900;font-size:15px}
+table.cmp th.sb,table.cmp td.sb{background:rgba(242,176,74,.08);color:var(--ink)}
+table.cmp tbody th{color:var(--ink);font-weight:800;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -301,7 +318,7 @@ footer{padding:36px var(--pad-x) calc(132px + env(safe-area-inset-bottom));line-
   </nav>
   <div class="actions">
     <span class="lang-toggle" role="group" aria-label="Language / 言語">
-      <button type="button" id="langJa" aria-pressed="true">JP</button><button type="button" id="langPt" aria-pressed="false">PT</button>
+      <button type="button" id="langJa" aria-pressed="true">JP</button><button type="button" id="langPt" aria-pressed="false">PT</button><button type="button" id="langEn" aria-pressed="false">EN</button>
     </span>
     <a class="pill plans-btn" href="#plans" data-i18n="seePlans">料金を見る</a>
     <a class="pill line-btn" href="https://line.me/ti/p/zKg6jYTNEc" target="_blank" rel="noopener" data-i18n="lineConsult">LINEで相談</a>
@@ -320,6 +337,7 @@ footer{padding:36px var(--pad-x) calc(132px + env(safe-area-inset-bottom));line-
         <h1><span class="hl" data-i18n="h1a">お店の魅力が、</span><span class="hl grad" data-i18n="h1b">ちゃんと届く</span><span class="hl" data-i18n="h1c">ホームページ。</span></h1>
         <p class="sub" data-i18n="sub">Seven Byte は、地元のお店のためのホームページと小さなシステムを作る制作会社です。<br>Instagramだけでは届かないお客様に、検索と地図から見つけてもらえる場所を。<br>納期の目安：最短1週間〜（写真・文章がそろっている場合）。</p>
         <div class="cta-row">
+          <a class="pill demo-btn" href="#freedemo" data-i18n="heroDemo">あなたのお店のデモを無料で作ります</a>
           <a class="pill line-btn" href="https://line.me/ti/p/zKg6jYTNEc" target="_blank" rel="noopener" data-i18n="lineFree">LINEで無料相談</a>
           <a class="pill wa-btn" href="https://wa.me/817022275634" target="_blank" rel="noopener" data-i18n="waFree">WhatsAppで無料相談</a>
           <a class="pill ghost" href="#demos" data-i18n="demoCta">あなたの業種の構成例を見る</a>
@@ -365,11 +383,111 @@ footer{padding:36px var(--pad-x) calc(132px + env(safe-area-inset-bottom));line-
           <li data-i18n="planMo2">保守・更新込み</li>
           <li data-i18n="planMo3">12ヶ月のお支払い完了まで、サイトとドメインは Seven Byte 名義です</li>
         </ul>
+        <p class="inc-t" data-i18n="incT">月額 ¥9,800（税別）に含まれるもの</p>
+        <ul class="included">
+          <li data-i18n="inc1">お店に合わせたオリジナルデザイン制作（制作費0円・12ヶ月契約）</li>
+          <li data-i18n="inc2">ドメイン取得・管理</li>
+          <li data-i18n="inc3">SSL（https化）とサーバー</li>
+          <li data-i18n="inc4">テキスト・写真の更新 月2回まで（LINE / WhatsAppで送るだけ）</li>
+          <li data-i18n="inc5">LINE・WhatsApp・電話の予約／相談ボタン</li>
+          <li data-i18n="inc6">地図・営業時間・定休日の掲載</li>
+          <li data-i18n="inc7">Instagramへのリンク連携</li>
+          <li data-i18n="inc8">ご相談は日本語・ポルトガル語対応（サイトの英語版はオプション）</li>
+          <li data-i18n="inc9">見積もりシミュレーターと無料見積もり</li>
+        </ul>
       </article>
     </div>
   </section>
 
 
+
+  <section id="freedemo" class="reveal">
+    <p class="sec-kicker" data-i18n="quizK">無料デモ</p>
+    <h2 data-i18n="quizH">契約の前に、<br>あなたのお店のデモを見てください。</h2>
+    <p class="lead" data-i18n="quizLead">3つの質問に答えて送るだけ。お店の雰囲気に合わせたデモ（見本ページ）を無料で作ってお見せします。契約の義務はありません。気に入らなければ、そのまま止めて大丈夫です。デモのお返しは数営業日以内が目安です。</p>
+    <div class="quiz" id="quiz">
+      <div class="sim-q" data-qgroup="type" data-label="業種" data-label-pt="Ramo" data-label-en="Business type">
+        <h3 data-i18n="quizQ1">1. お店の種類は？</h3>
+        <div class="opts">
+          <button type="button" class="opt" data-value="サロン" data-pt="Salão" data-en="Salon" aria-pressed="true">サロン</button>
+          <button type="button" class="opt" data-value="飲食店" data-pt="Restaurante" data-en="Restaurant" aria-pressed="false">飲食店</button>
+          <button type="button" class="opt" data-value="整備・車" data-pt="Oficina / carros" data-en="Auto shop / cars" aria-pressed="false">整備・車</button>
+          <button type="button" class="opt" data-value="小売・その他" data-pt="Loja / outro" data-en="Retail / other" aria-pressed="false">小売・その他</button>
+        </div>
+      </div>
+      <div class="sim-q" data-qgroup="city" data-label="お店の場所" data-label-pt="Cidade" data-label-en="Location">
+        <h3 data-i18n="quizQ2">2. お店はどこですか？</h3>
+        <div class="opts">
+          <button type="button" class="opt" data-value="浜松市" data-pt="Hamamatsu" data-en="Hamamatsu" aria-pressed="true">浜松市</button>
+          <button type="button" class="opt" data-value="掛川市" data-pt="Kakegawa" data-en="Kakegawa" aria-pressed="false">掛川市</button>
+          <button type="button" class="opt" data-value="磐田市" data-pt="Iwata" data-en="Iwata" aria-pressed="false">磐田市</button>
+          <button type="button" class="opt" data-value="袋井市" data-pt="Fukuroi" data-en="Fukuroi" aria-pressed="false">袋井市</button>
+          <button type="button" class="opt" data-value="その他の地域" data-pt="Outra cidade" data-en="Another area" aria-pressed="false">その他の地域</button>
+        </div>
+      </div>
+      <div class="sim-q" data-qgroup="goal" data-label="一番ほしいもの" data-label-pt="O que mais quer" data-label-en="Top goal">
+        <h3 data-i18n="quizQ3">3. 一番ほしいものは？</h3>
+        <div class="opts">
+          <button type="button" class="opt" data-value="予約・問い合わせを増やしたい" data-pt="Mais reservas e contatos" data-en="More bookings and inquiries" aria-pressed="true">予約・問い合わせを増やしたい</button>
+          <button type="button" class="opt" data-value="メニュー・料金を見せたい" data-pt="Mostrar menu e preços" data-en="Show menu and prices" aria-pressed="false">メニュー・料金を見せたい</button>
+          <button type="button" class="opt" data-value="検索・地図で見つけてもらいたい" data-pt="Ser achado na busca e no mapa" data-en="Be found in search and maps" aria-pressed="false">検索・地図で見つけてもらいたい</button>
+          <button type="button" class="opt" data-value="ブラジル人のお客様にも届けたい" data-pt="Alcançar clientes brasileiros" data-en="Reach Brazilian customers" aria-pressed="false">ブラジル人のお客様にも届けたい</button>
+        </div>
+      </div>
+      <label class="sim-note" for="quizSummary" style="display:block;margin-top:24px;font-weight:800;color:var(--ink)"><span data-i18n="quizSumLabel">送る内容（コピーしてLINEに貼れます）</span></label>
+      <textarea class="sim-summary" id="quizSummary" readonly></textarea>
+      <div class="sim-actions">
+        <button type="button" class="pill ghost" id="quizCopy" data-i18n="quizCopy">内容をコピー</button>
+        <a class="pill line-btn" href="https://line.me/ti/p/zKg6jYTNEc" target="_blank" rel="noopener" data-i18n="quizLine">LINEで無料デモを申し込む</a>
+        <a class="pill wa-btn" id="quizWa" href="https://wa.me/817022275634" target="_blank" rel="noopener" data-i18n="quizWa">WhatsAppで送る</a>
+      </div>
+      <p class="sim-note" id="quizCopyMsg" aria-live="polite"></p>
+      <p class="sim-note" data-i18n="quizFoot">※ デモは見本ページです。実績ではありません。制作は無料、契約しなくても費用はかかりません。</p>
+    </div>
+  </section>
+
+  <section id="compare" class="reveal">
+    <p class="sec-kicker" data-i18n="cmpK">比べ方</p>
+    <h2 data-i18n="cmpH">他の作り方と比べると</h2>
+    <p class="lead" data-i18n="cmpLead">自作ツールや一般的な制作会社との違いを、正直に並べました。他社の金額は一般的な目安です。</p>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr>
+          <th></th>
+          <th class="sb">Seven Byte</th>
+          <th data-i18n="cmpColDiy">自作ツール（Wix・Jimdoなど）</th>
+          <th data-i18n="cmpColAgency">一般的な制作会社</th>
+        </tr></thead>
+        <tbody>
+          <tr><th data-i18n="cmpR1">初期費用</th>
+            <td class="sb" data-i18n="cmpSb1">制作費0円（月額プラン・12ヶ月契約）／ 買い切り ¥50,000〜 税別</td>
+            <td data-i18n="cmpDiy1">¥0〜（自分で作る場合）</td>
+            <td data-i18n="cmpAg1">数十万円〜が目安</td></tr>
+          <tr><th data-i18n="cmpR2">月額</th>
+            <td class="sb" data-i18n="cmpSb2">¥9,800 税別（保守・更新込み）</td>
+            <td data-i18n="cmpDiy2">月 ¥1,000〜¥3,000程度が目安</td>
+            <td data-i18n="cmpAg2">保守費が別途かかることが多い</td></tr>
+          <tr><th data-i18n="cmpR3">作る人</th>
+            <td class="sb" data-i18n="cmpSb3">地元の担当者が制作・更新まで対応</td>
+            <td data-i18n="cmpDiy3">自分で全部（文章・写真・設定）</td>
+            <td data-i18n="cmpAg3">制作会社が対応（担当は変わることも）</td></tr>
+          <tr><th data-i18n="cmpR4">言語対応</th>
+            <td class="sb" data-i18n="cmpSb4">ご相談は日本語・ポルトガル語。サイトは日本語・ポルトガル語・英語版を選択可</td>
+            <td data-i18n="cmpDiy4">ツールとサポートは主に日本語・英語</td>
+            <td data-i18n="cmpAg4">日本語のみが一般的</td></tr>
+          <tr><th data-i18n="cmpR5">訪問相談</th>
+            <td class="sb" data-i18n="cmpSb5">浜松・掛川・磐田・袋井はお店へ訪問OK</td>
+            <td data-i18n="cmpDiy5">なし</td>
+            <td data-i18n="cmpAg5">オンライン中心が多い</td></tr>
+          <tr><th data-i18n="cmpR6">契約前に見本</th>
+            <td class="sb" data-i18n="cmpSb6">お店に合わせた無料デモを先にお見せします</td>
+            <td data-i18n="cmpDiy6">テンプレートを自分で試す</td>
+            <td data-i18n="cmpAg6">見積もり後にデザイン提案が一般的</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sim-note" data-i18n="cmpFoot">※ 他社の金額・条件は一般的な目安で、会社やプランにより異なります。Seven Byte の条件はこのページの料金プラン・FAQに明記しています。</p>
+  </section>
 
   <section id="demos" class="reveal">
     <p class="sec-kicker" data-i18n="demosK">業種別構成例</p>
@@ -431,9 +549,9 @@ footer{padding:36px var(--pad-x) calc(132px + env(safe-area-inset-bottom));line-
         <p data-i18n="addon1D">訪問者が画面上でサービスを選び、見積サマリーをLINE / WhatsAppへ送れるフォームです。下のシミュレーターでも選べます。</p>
       </article>
       <article class="addon">
-        <h3 data-i18n="addon2T">多言語対応（日本語・ポルトガル語）</h3>
+        <h3 data-i18n="addon2T">多言語対応（日本語・ポルトガル語・英語）</h3>
         <p class="price">+¥15,000〜¥35,000 <small data-i18n="taxEx">税別</small></p>
-        <p data-i18n="addon2D">同じサイト内で日本語とポルトガル語を切り替え。在日ブラジル人のお客様にも届きます。下のシミュレーターでも選べます。</p>
+        <p data-i18n="addon2D">同じサイト内で日本語・ポルトガル語・英語を切り替えるオプションです。ご相談は日本語・ポルトガル語で対応します。下のシミュレーターでも選べます。</p>
       </article>
       <article class="addon">
         <h3 data-i18n="addon3T">デジタルカタログ</h3>
@@ -448,48 +566,48 @@ footer{padding:36px var(--pad-x) calc(132px + env(safe-area-inset-bottom));line-
     <h2 data-i18n="simH">いくらかかるか、<br>その場で目安を。</h2>
     <p class="lead" data-i18n="simLead">当てはまるものを選ぶだけです。金額は目安です。正確な金額は無料見積もりで確定します。</p>
     <div class="sim" id="sim">
-      <div class="sim-q" data-group="type" data-label="業種" data-label-pt="Ramo">
+      <div class="sim-q" data-group="type" data-label="業種" data-label-pt="Ramo" data-label-en="Business type">
         <h3 data-i18n="simQ1">1. お店の種類は？</h3>
         <div class="opts">
-          <button type="button" class="opt" data-value="サロン" data-pt="Salão" aria-pressed="true">サロン</button>
-          <button type="button" class="opt" data-value="飲食店" data-pt="Restaurante" aria-pressed="false">飲食店</button>
-          <button type="button" class="opt" data-value="整備・車" data-pt="Oficina / carros" aria-pressed="false">整備・車</button>
-          <button type="button" class="opt" data-value="住宅サービス" data-pt="Serviços residenciais" aria-pressed="false">住宅サービス</button>
-          <button type="button" class="opt" data-value="小売・その他" data-pt="Loja / outro" aria-pressed="false">小売・その他</button>
+          <button type="button" class="opt" data-value="サロン" data-pt="Salão" data-en="Salon" aria-pressed="true">サロン</button>
+          <button type="button" class="opt" data-value="飲食店" data-pt="Restaurante" data-en="Restaurant" aria-pressed="false">飲食店</button>
+          <button type="button" class="opt" data-value="整備・車" data-pt="Oficina / carros" data-en="Auto shop / cars" aria-pressed="false">整備・車</button>
+          <button type="button" class="opt" data-value="住宅サービス" data-pt="Serviços residenciais" data-en="Home services" aria-pressed="false">住宅サービス</button>
+          <button type="button" class="opt" data-value="小売・その他" data-pt="Loja / outro" data-en="Retail / other" aria-pressed="false">小売・その他</button>
         </div>
       </div>
-      <div class="sim-q" data-group="pages" data-label="ページ数" data-label-pt="Páginas">
+      <div class="sim-q" data-group="pages" data-label="ページ数" data-label-pt="Páginas" data-label-en="Pages">
         <h3 data-i18n="simQ2">2. ページ数はどれくらい？</h3>
         <div class="opts">
-          <button type="button" class="opt" data-value="1ページ" data-pt="1 página" data-up="0" data-mo="0" aria-pressed="true">1ページ</button>
-          <button type="button" class="opt" data-value="3〜5ページ" data-pt="3–5 páginas" data-up="20000" data-mo="2000" aria-pressed="false">3〜5ページ</button>
-          <button type="button" class="opt" data-value="それ以上" data-pt="Mais que isso" data-up="40000" data-mo="4000" aria-pressed="false">それ以上</button>
+          <button type="button" class="opt" data-value="1ページ" data-pt="1 página" data-en="1 page" data-up="0" data-mo="0" aria-pressed="true">1ページ</button>
+          <button type="button" class="opt" data-value="3〜5ページ" data-pt="3–5 páginas" data-en="3–5 pages" data-up="20000" data-mo="2000" aria-pressed="false">3〜5ページ</button>
+          <button type="button" class="opt" data-value="それ以上" data-pt="Mais que isso" data-en="More than that" data-up="40000" data-mo="4000" aria-pressed="false">それ以上</button>
         </div>
       </div>
-      <div class="sim-q" data-group="features" data-label="ほしい機能" data-label-pt="Funções" data-multi="1">
+      <div class="sim-q" data-group="features" data-label="ほしい機能" data-label-pt="Funções" data-label-en="Features" data-multi="1">
         <h3 data-i18n="simQ3">3. ほしい機能は？</h3>
         <p class="hint" data-i18n="simHint">複数選べます。予約ボタンと地図は基本料金に含まれる目安です。</p>
         <div class="opts">
-          <button type="button" class="opt" data-value="予約ボタン（LINE・電話）" data-pt="Botão de reserva (LINE/telefone)" data-up="0" data-mo="0" aria-pressed="true">予約ボタン（LINE・電話）</button>
-          <button type="button" class="opt" data-value="メニュー・料金表" data-pt="Menu e preços" data-up="10000" data-mo="800" aria-pressed="false">メニュー・料金表</button>
-          <button type="button" class="opt" data-value="地図・営業時間" data-pt="Mapa e horários" data-up="0" data-mo="0" aria-pressed="true">地図・営業時間</button>
-          <button type="button" class="opt" data-value="Instagram連携" data-pt="Integração Instagram" data-up="5000" data-mo="400" aria-pressed="false">Instagram連携</button>
-          <button type="button" class="opt" data-value="多言語（JP・PT）" data-pt="Bilíngue JP/PT" data-up="20000" data-mo="1500" aria-pressed="false">多言語（JP・PT）</button>
-          <button type="button" class="opt" data-value="自動見積もりフォーム" data-pt="Formulário de orçamento automático" data-up="20000" data-mo="1500" aria-pressed="false">自動見積もりフォーム</button>
+          <button type="button" class="opt" data-value="予約ボタン（LINE・電話）" data-pt="Botão de reserva (LINE/telefone)" data-en="Booking button (LINE/phone)" data-up="0" data-mo="0" aria-pressed="true">予約ボタン（LINE・電話）</button>
+          <button type="button" class="opt" data-value="メニュー・料金表" data-pt="Menu e preços" data-en="Menu and prices" data-up="10000" data-mo="800" aria-pressed="false">メニュー・料金表</button>
+          <button type="button" class="opt" data-value="地図・営業時間" data-pt="Mapa e horários" data-en="Map and hours" data-up="0" data-mo="0" aria-pressed="true">地図・営業時間</button>
+          <button type="button" class="opt" data-value="Instagram連携" data-pt="Integração Instagram" data-en="Instagram link" data-up="5000" data-mo="400" aria-pressed="false">Instagram連携</button>
+          <button type="button" class="opt" data-value="多言語（JP・PT・EN）" data-pt="Multilíngue JP/PT/EN" data-en="Multilingual JP/PT/EN" data-up="20000" data-mo="1500" aria-pressed="false">多言語（JP・PT・EN）</button>
+          <button type="button" class="opt" data-value="自動見積もりフォーム" data-pt="Formulário de orçamento automático" data-en="Automatic quote form" data-up="20000" data-mo="1500" aria-pressed="false">自動見積もりフォーム</button>
         </div>
       </div>
-      <div class="sim-q" data-group="materials" data-label="写真・文章" data-label-pt="Fotos e textos">
+      <div class="sim-q" data-group="materials" data-label="写真・文章" data-label-pt="Fotos e textos" data-label-en="Photos and text">
         <h3 data-i18n="simQ4">4. 写真や文章は用意できていますか？</h3>
         <div class="opts">
-          <button type="button" class="opt" data-value="ある" data-pt="Já tenho" data-up="0" data-mo="0" aria-pressed="true">ある</button>
-          <button type="button" class="opt" data-value="これから（サポート希望）" data-pt="Ainda não (quero ajuda)" data-up="10000" data-mo="800" aria-pressed="false">これから</button>
+          <button type="button" class="opt" data-value="ある" data-pt="Já tenho" data-en="Ready" data-up="0" data-mo="0" aria-pressed="true">ある</button>
+          <button type="button" class="opt" data-value="これから（サポート希望）" data-pt="Ainda não (quero ajuda)" data-en="Not yet (need help)" data-up="10000" data-mo="800" aria-pressed="false">これから</button>
         </div>
       </div>
-      <div class="sim-q" data-group="deadline" data-label="希望時期" data-label-pt="Prazo">
+      <div class="sim-q" data-group="deadline" data-label="希望時期" data-label-pt="Prazo" data-label-en="Timing">
         <h3 data-i18n="simQ5">5. 希望の時期は？</h3>
         <div class="opts">
-          <button type="button" class="opt" data-value="通常" data-pt="Normal" data-up="0" data-mo="0" aria-pressed="true">通常</button>
-          <button type="button" class="opt" data-value="急ぎ" data-pt="Urgente" data-up="15000" data-mo="1000" aria-pressed="false">急ぎ</button>
+          <button type="button" class="opt" data-value="通常" data-pt="Normal" data-en="Standard" data-up="0" data-mo="0" aria-pressed="true">通常</button>
+          <button type="button" class="opt" data-value="急ぎ" data-pt="Urgente" data-en="Rush" data-up="15000" data-mo="1000" aria-pressed="false">急ぎ</button>
         </div>
       </div>
 
@@ -525,6 +643,7 @@ footer{padding:36px var(--pad-x) calc(132px + env(safe-area-inset-bottom));line-
       <p class="tag" data-i18n="caseTag">実績</p>
       <h3 style="margin-top:8px;font-size:20px;font-weight:900"><span data-i18n="caseName">Shalom Nails Spa（浜松市）</span></h3>
       <p class="lead" data-i18n="caseD">ネイルサロンのホームページを制作・運用中です。メニューと料金、予約への導線をスマホで見やすくまとめました。その他の業種の構成例は、実績ではないことを明記したうえでお見せします。</p>
+      <p style="margin-top:16px"><a class="pill demo-btn" href="https://yurei-cyber.github.io/shalom-nails/" target="_blank" rel="noopener" data-i18n="caseLink">サイトを見る</a></p>
     </div>
   </section>
 
@@ -571,13 +690,21 @@ footer{padding:36px var(--pad-x) calc(132px + env(safe-area-inset-bottom));line-
       <details><summary data-i18n="faq1q">写真や文章を用意できなくても大丈夫ですか？</summary>
         <p data-i18n="faq1a">大丈夫です。お店の写真はスマホで撮ったもので構いません。文章はこちらで整えます。</p></details>
       <details><summary data-i18n="faq2q">月額プランを途中でやめたらどうなりますか？</summary>
-        <p data-i18n="faq2a">12ヶ月契約のため、途中解約の場合は残り期間分のお支払いをお願いしています。12ヶ月完了後はサイトとドメインをお渡しします。</p></details>
+        <p data-i18n="faq2a">12ヶ月契約のため、12ヶ月未満で解約する場合は、残り期間分の月額をお支払いいただくか、サイトの公開を終了します。隠れた解約金はありません。12ヶ月のお支払いが完了すれば、サイトとドメインはお店のものになります。12ヶ月であなたのもの、が Seven Byte の条件です。</p></details>
+      <details><summary data-i18n="faq6q">結局、1年でいくらかかりますか？</summary>
+        <p data-i18n="faq6a">月額プランは ¥9,800 × 12ヶ月 ＝ ¥117,600（税別）で、保守・更新込みです。買い切りプランは ¥50,000〜（税別）で、保守・更新は任意の月額 ¥5,000〜（税別）を付けた場合、1年で ¥50,000 ＋ ¥60,000〜 ＝ ¥110,000〜（税別）が目安です。どちらも追加費用が出る場合は、事前に無料見積もりで金額を確定します。</p></details>
+      <details><summary data-i18n="faq7q">サイトとドメインは誰のものですか？</summary>
+        <p data-i18n="faq7a">買い切りプランは最初からお店のもので、ドメイン・サーバーもお店名義です。月額プランは、12ヶ月のお支払い完了までサイトとドメインは Seven Byte 名義で、完了後にお店へお渡しします。その後の維持方法（ご自身で管理するか、保守を続けるか）は完了時に選べます。</p></details>
+      <details><summary data-i18n="faq8q">12ヶ月が終わったあとはどうなりますか？</summary>
+        <p data-i18n="faq8a">サイトとドメインをお渡しするので、そのままお店のものとして使い続けられます。更新や保守を続けたい場合は、任意の保守プラン（月額 ¥5,000〜 税別）に切り替えられます。自動で高いプランに移ることはありません。</p></details>
+      <details><summary data-i18n="faq9q">無料デモは本当に無料ですか？</summary>
+        <p data-i18n="faq9a">はい。お店に合わせた見本ページ（デモ）を無料で作ってお見せします。契約の義務はなく、気に入らなければ費用なしで止められます。デモは実績ではなく見本であることを明記してお渡しします。</p></details>
       <details><summary data-i18n="faq3q">対応エリアはどこですか？</summary>
         <p data-i18n="faq3a">浜松市・掛川市・磐田市・袋井市は訪問でのご相談に対応しています。その他の地域はLINE / WhatsAppでご相談ください。</p></details>
       <details><summary data-i18n="faq5q">納期はどれくらいですか？</summary>
         <p data-i18n="faq5a">写真と文章がそろっている場合、最短1週間〜が目安です。ページ数や機能によって変わるため、無料見積もりのときに現実的な日程をお伝えします。</p></details>
-      <details><summary data-i18n="faq4q">ポルトガル語にも対応できますか？</summary>
-        <p data-i18n="faq4a">はい。ブラジル人オーナーのお店向けにポルトガル語でのご相談・制作も可能です。</p></details>
+      <details><summary data-i18n="faq4q">対応言語はどこまでですか？</summary>
+        <p data-i18n="faq4a">ご相談・制作のやり取りは日本語とポルトガル語です。サイト自体は、日本語・ポルトガル語・英語の各版をオプションで追加できます。英語でのご相談対応はありません。</p></details>
     </div>
   </section>
 
@@ -586,6 +713,7 @@ footer{padding:36px var(--pad-x) calc(132px + env(safe-area-inset-bottom));line-
     <h2 data-i18n="finalH">お店のページ、<br>一緒に作りませんか。</h2>
     <p class="lead" style="margin-inline:auto" data-i18n="finalLead">相談とお見積もりは無料です。しつこい営業はしません。</p>
     <div class="cta-row">
+      <a class="pill demo-btn" href="#freedemo" data-i18n="heroDemo">あなたのお店のデモを無料で作ります</a>
       <a class="pill line-btn" href="https://line.me/ti/p/zKg6jYTNEc" target="_blank" rel="noopener" data-i18n="lineFree">LINEで無料相談</a>
       <a class="pill wa-btn" href="https://wa.me/817022275634" target="_blank" rel="noopener" data-i18n="waFree">WhatsAppで無料相談</a>
       <a class="pill ghost" href="https://sevenbyte.jp" target="_blank" rel="noopener">sevenbyte.jp</a>
@@ -904,8 +1032,8 @@ footer{padding:36px var(--pad-x) calc(132px + env(safe-area-inset-bottom));line-
     addonsLead:"Valores sem imposto, como estimativa. O valor exato é confirmado no orçamento gratuito.",
     addon1T:"Formulário de orçamento automático",
     addon1D:"O visitante escolhe os serviços na tela e envia o resumo pelo LINE / WhatsApp. Também dá para selecionar no simulador abaixo.",
-    addon2T:"Bilíngue (japonês e português)",
-    addon2D:"Alterna japonês e português no mesmo site, para alcançar também clientes brasileiros. Também dá para selecionar no simulador abaixo.",
+    addon2T:"Multilíngue (japonês, português e inglês)",
+    addon2D:"Opção para alternar japonês, português e inglês no mesmo site. O atendimento é em japonês e português. Também dá para selecionar no simulador abaixo.",
     addon3T:"Catálogo digital",
     addon3D:"Vitrine online de serviços, planos e produtos, com contato direto em cada item.",
     simK:"SIMULADOR DE ORÇAMENTO", simH:"Quanto custa?<br>Veja a estimativa na hora.",
@@ -922,11 +1050,12 @@ footer{padding:36px var(--pad-x) calc(132px + env(safe-area-inset-bottom));line-
     simCopy:"Copiar resumo", simLine:"Orçamento grátis no LINE", simWa:"Enviar no WhatsApp",
     caseK:"CASO REAL", caseH:"Site já publicado", caseTag:"CASO REAL", caseName:"Shalom Nails Spa (Hamamatsu)",
     caseD:"Site de salão de unhas criado e mantido por nós, com menu, preços e reserva fáceis no celular. Exemplos de outros ramos são mostrados identificados como exemplos, não como casos reais.",
+    caseLink:"Ver o site",
     faqK:"PERGUNTAS FREQUENTES",
     faq1q:"E se eu não tiver fotos nem textos?", faq1a:"Sem problema. Fotos do celular servem, e os textos a gente organiza.",
-    faq2q:"E se cancelar o plano mensal no meio?", faq2a:"O contrato é de 12 meses; cancelando antes, os meses restantes são cobrados. Ao completar 12 meses, site e domínio são transferidos para você.",
+    faq2q:"E se cancelar o plano mensal no meio?", faq2a:"O contrato é de 12 meses. Cancelando antes, você paga os meses restantes ou o site sai do ar — sem multa escondida. Ao completar os 12 meses, site e domínio viram seus. Em 12 meses, é seu: essa é a condição da Seven Byte.",
     faq3q:"Qual a área atendida?", faq3a:"Hamamatsu, Kakegawa, Iwata e Fukuroi com visita presencial. Outras regiões, pelo LINE / WhatsApp.",
-    faq4q:"Atendem em português?", faq4a:"Sim. Consulta e produção em português para donos brasileiros.",
+    faq4q:"Em quais idiomas vocês atendem?", faq4a:"A consulta e a produção são em japonês e português. O site em si pode ter versões em japonês, português e inglês como opção. Não oferecemos atendimento em inglês.",
     faq5q:"Qual é o prazo?", faq5a:"Com fotos e textos prontos, a partir de 1 semana. Depende de páginas e funções; no orçamento gratuito passamos um prazo realista.",
     finalK:"COMECE PELA CONSULTA", finalH:"Vamos criar a página<br>da sua loja juntos?",
     finalLead:"Consulta e orçamento gratuitos, sem pressão.",
@@ -934,7 +1063,224 @@ footer{padding:36px var(--pad-x) calc(132px + env(safe-area-inset-bottom));line-
     areaLead:"Nessas quatro cidades atendo com visita presencial: vou até a sua loja e conversamos vendo o design no celular. Outras regiões, pelo LINE / WhatsApp.",
     area1:"Hamamatsu", area2:"Kakegawa", area3:"Iwata", area4:"Fukuroi", areaVisit:" — visita presencial",
     areaNote:"Chame no LINE ou WhatsApp e combinamos o dia da visita.",
+    heroDemo:"Faço uma demo grátis do seu negócio",
+    incT:"O que está incluso nos ¥9,800/mês (+ imposto)",
+    inc1:"Design original no clima do seu negócio (criação ¥0, contrato de 12 meses)",
+    inc2:"Registro e gestão do domínio", inc3:"SSL (https) e servidor",
+    inc4:"Atualizações de texto e foto até 2x/mês (é só mandar no LINE / WhatsApp)",
+    inc5:"Botões de reserva e consulta: LINE, WhatsApp e telefone",
+    inc6:"Mapa, horários e dias de folga", inc7:"Link para o Instagram",
+    inc8:"Atendimento em japonês e português (versão do site em inglês é opcional)", inc9:"Simulador e orçamento gratuito",
+    quizK:"DEMO GRÁTIS", quizH:"Antes de fechar,<br>veja uma demo do seu negócio.",
+    quizLead:"Responda 3 perguntas e envie. Faço uma página de demonstração no clima do seu negócio, grátis e sem compromisso. Se não gostar, é só parar — sem custo. Respondo com a demo em poucos dias úteis.",
+    quizQ1:"1. Qual é o ramo?", quizQ2:"2. Onde fica o negócio?", quizQ3:"3. O que você mais quer?",
+    quizSumLabel:"Mensagem para enviar (copie e cole no LINE)",
+    quizCopy:"Copiar mensagem", quizLine:"Pedir demo grátis no LINE", quizWa:"Enviar no WhatsApp",
+    quizFoot:"* A demo é uma página de exemplo, não um caso real. A criação é grátis e não fechar não custa nada.",
+    cmpK:"COMPARAÇÃO", cmpH:"Comparando com outros jeitos de fazer",
+    cmpLead:"Diferenças honestas para ferramentas faça-você-mesmo e agências comuns. Valores de terceiros são estimativas gerais.",
+    cmpColDiy:"Faça você mesmo (Wix, Jimdo etc.)", cmpColAgency:"Agência comum",
+    cmpR1:"Custo inicial",
+    cmpSb1:"Criação ¥0 (plano mensal, 12 meses) / à vista ¥50,000~ + imposto",
+    cmpDiy1:"¥0~ (fazendo sozinho)", cmpAg1:"Centenas de milhares de ienes (estimativa)",
+    cmpR2:"Mensalidade", cmpSb2:"¥9,800 + imposto (manutenção e atualizações inclusas)",
+    cmpDiy2:"Cerca de ¥1,000–¥3,000/mês (estimativa)", cmpAg2:"Manutenção costuma ser cobrada à parte",
+    cmpR3:"Quem faz", cmpSb3:"Responsável local cria e atualiza",
+    cmpDiy3:"Você faz tudo (texto, foto, configuração)", cmpAg3:"A agência faz (o responsável pode mudar)",
+    cmpR4:"Idiomas", cmpSb4:"Atendimento em japonês e português; site em japonês, português ou inglês (opcional)",
+    cmpDiy4:"Ferramenta e suporte em japonês/inglês", cmpAg4:"Geralmente só japonês",
+    cmpR5:"Visita presencial", cmpSb5:"Hamamatsu, Kakegawa, Iwata e Fukuroi: vou até a loja",
+    cmpDiy5:"Não tem", cmpAg5:"Geralmente só online",
+    cmpR6:"Exemplo antes de fechar", cmpSb6:"Demo grátis do seu negócio antes de qualquer contrato",
+    cmpDiy6:"Você testa modelos prontos sozinho", cmpAg6:"Design proposto depois do orçamento",
+    cmpFoot:"* Valores e condições de terceiros são estimativas gerais e variam por empresa e plano. As condições da Seven Byte estão nos planos e no FAQ desta página.",
+    faq6q:"No fim, quanto custa em 1 ano?",
+    faq6a:"Plano mensal: ¥9,800 × 12 meses = ¥117,600 (+ imposto), com manutenção e atualizações inclusas. Plano à vista: ¥50,000~ (+ imposto); com a manutenção opcional de ¥5,000~/mês (+ imposto), o primeiro ano fica em ¥110,000~ (+ imposto). Qualquer custo extra é confirmado antes, no orçamento gratuito.",
+    faq7q:"O site e o domínio são de quem?",
+    faq7a:"No plano à vista, são do seu negócio desde o início, com domínio e servidor no seu nome. No plano mensal, até completar os 12 meses site e domínio ficam em nome da Seven Byte; ao completar, são transferidos para você. Depois você escolhe como manter.",
+    faq8q:"E depois dos 12 meses?",
+    faq8a:"Site e domínio são entregues e continuam seus. Se quiser seguir com atualizações e manutenção, dá para migrar para o plano de manutenção opcional (¥5,000~/mês + imposto). Nada muda automaticamente para um plano mais caro.",
+    faq9q:"A demo grátis é grátis mesmo?",
+    faq9a:"Sim. Faço uma página de demonstração do seu negócio sem custo e sem compromisso. Se não gostar, para por aí, sem pagar nada. A demo é identificada como exemplo, não como caso real.",
     footer:"Seven Byte (Hamamatsu / Kakegawa / Iwata / Fukuroi) — sites para negócios locais<br>Preços sem imposto. Plano mensal: contrato de 12 meses.", privacyLink:"Política de privacidade"
+  };
+  var EN = {
+      "navPlans": "Plans",
+      "sampleTag": "EXAMPLE",
+      "navDemos": "Examples by business",
+      "navSim": "Quote",
+      "navCase": "Real case",
+      "navFaq": "FAQ",
+      "seePlans": "See pricing",
+      "lineConsult": "Chat on LINE",
+      "kicker": "For local businesses in Hamamatsu and Kakegawa",
+      "proof": "Already live for a salon in Hamamatsu",
+      "h1a": "Your shop's charm,",
+      "h1b": "reaching customers",
+      "h1c": "through a proper website.",
+      "sub": "Seven Byte builds websites and small systems for local businesses.<br>For customers Instagram alone can't reach: be found in search and on the map.<br>Timeline: from 1 week, once photos and text are ready.",
+      "lineFree": "Free consultation on LINE",
+      "waFree": "Free consultation on WhatsApp",
+      "seePlanBtn": "See the plans",
+      "demoCta": "See an example for your business",
+      "step1t": "Consultation first",
+      "step1d": "Tell us about your business, menu, prices, and how you take bookings — by LINE, WhatsApp, or in person.",
+      "step2t": "Design proposal",
+      "step2d": "We show you a design on your phone, matched to your shop's feel. If you don't like it, you can stop here.",
+      "step3t": "Build and launch",
+      "step3d": "We organize your photos and text and publish, connecting Google Maps and Instagram. Timeline: from 1 week, once materials are ready.",
+      "step4t": "Updates after launch",
+      "step4d": "Price or hours changed? Just send it on LINE or WhatsApp. On the monthly plan, maintenance is included.",
+      "cue": "Scroll to see how it works",
+      "plansK": "PRICING PLANS",
+      "plansH": "Two plans to choose from",
+      "plansLead": "Prices exclude tax. Quotes are free.",
+      "planUpT": "One-time plan",
+      "taxEx": "+ tax",
+      "planUp1": "The website belongs to your business",
+      "planUp2": "Optional maintenance: ¥5,000~/month (+ tax)",
+      "planUp3": "Domain and server in your name",
+      "planMoT": "Monthly plan",
+      "planMoPrice": "¥0 build fee + ¥9,800/month",
+      "planMo1": "Start with no upfront cost (12-month contract)",
+      "planMo2": "Maintenance and updates included",
+      "planMo3": "Until the 12 months are paid, the site and domain stay in Seven Byte's name",
+      "demosK": "EXAMPLES BY BUSINESS",
+      "demosH": "A structure matched to your business",
+      "demosLead": "These are layout examples, not real client cases. Tap a business type and it loads into the quote simulator.",
+      "demoAutoT": "Auto shop / shaken",
+      "demoAutoD": "Shaken and oil-change prices plus a booking button, clear on the first screen.",
+      "demoSalonT": "Beauty salon",
+      "demoSalonD": "Menu, prices, and booking button made clear, connected to Instagram.",
+      "demoHomeT": "Home services",
+      "demoHomeD": "Cleaning, renovation, and construction: services, service area, and contact, organized.",
+      "demoGo": "Quote this business type →",
+      "baBeforeT": "BEFORE (illustration)",
+      "baBeforeD": "Contact details buried and text unreadable on a phone. People find you but can't reach you.",
+      "baAfterT": "AFTER (illustration)",
+      "baShop": "Your shop",
+      "baLine": "Book on LINE",
+      "baAfterD": "Menu, prices, map, and booking button on the first screen. People who find you can contact you right away.",
+      "addonsK": "ADD-ON SERVICES",
+      "addonsH": "Add only what you need",
+      "addonsLead": "All prices exclude tax and are estimates. The exact price is confirmed in a free quote.",
+      "addon1T": "Automatic quote form",
+      "addon1D": "Visitors pick services on screen and send the summary via LINE / WhatsApp. You can also select it in the simulator below.",
+      "addon2T": "Multilingual (Japanese, Portuguese, English)",
+      "addon2D": "An option to switch between Japanese, Portuguese, and English on the same site. Consultations are in Japanese and Portuguese. You can also select it in the simulator below.",
+      "addon3T": "Digital catalog",
+      "addon3D": "An online showcase of services, plans, and products, with direct contact on every item.",
+      "simK": "QUOTE SIMULATOR",
+      "simH": "How much will it cost?<br>See an estimate right away.",
+      "simLead": "Just pick what fits. Prices are estimates; the exact price is confirmed in a free quote.",
+      "simQ1": "1. What type of business?",
+      "simQ2": "2. How many pages?",
+      "simQ3": "3. Which features do you want?",
+      "simHint": "You can pick several. The booking button and map are included in the base price (estimate).",
+      "simQ4": "4. Do you have photos and text ready?",
+      "simQ5": "5. What timing do you want?",
+      "simUpT": "One-time plan estimate",
+      "simMoT": "Monthly plan estimate",
+      "simUpNote": "The website belongs to your business. Optional maintenance: ¥5,000~/month (+ tax).",
+      "simMoPrefix": "¥0 build fee +",
+      "perMonthTax": "/month + tax",
+      "simMoNote": "Maintenance and updates included. 12-month contract.",
+      "simFoot": "* Estimate only. The exact price is confirmed in a free quote. Business type does not change the price.",
+      "simSumLabel": "Summary of your choices (copy and paste into LINE / WhatsApp)",
+      "simCopy": "Copy summary",
+      "simLine": "Free quote on LINE",
+      "simWa": "Send on WhatsApp",
+      "caseK": "REAL CASE",
+      "caseH": "A site already live",
+      "caseTag": "REAL CASE",
+      "caseName": "Shalom Nails Spa (Hamamatsu)",
+      "caseD": "A nail salon website we built and maintain, with menu, prices, and booking made easy on a phone. Examples for other business types are clearly labeled as examples, not real cases.",
+      "caseLink": "View the site",
+      "faqK": "FREQUENTLY ASKED QUESTIONS",
+      "faq1q": "What if I don't have photos or text?",
+      "faq1a": "No problem. Phone photos are fine, and we'll organize the text.",
+      "faq2q": "What if I cancel the monthly plan midway?",
+      "faq2a": "The contract is 12 months. If you cancel early, you pay the remaining months or the site goes offline — no hidden cancellation fee. Once the 12 months are complete, the site and domain become yours. Yours in 12 months: that's the Seven Byte condition.",
+      "faq3q": "What area do you cover?",
+      "faq3a": "Hamamatsu, Kakegawa, Iwata, and Fukuroi with in-person visits. Other areas by LINE / WhatsApp.",
+      "faq4q": "Which languages do you work in?",
+      "faq4a": "Consultations and project communication are in Japanese and Portuguese. The website itself can include Japanese, Portuguese, and English versions as an option. We do not offer consultations in English.",
+      "faq5q": "How long does it take?",
+      "faq5a": "With photos and text ready, from 1 week. It depends on pages and features; we'll give a realistic schedule in the free quote.",
+      "finalK": "START WITH A CONSULTATION",
+      "finalH": "Shall we build your shop's page<br>together?",
+      "finalLead": "Consultation and quote are free, with no pressure.",
+      "areaK": "SERVICE AREA",
+      "areaH": "Hamamatsu, Kakegawa, Iwata, and Fukuroi:<br>I can visit you in person.",
+      "areaLead": "In these four cities I offer in-person consultations: I come to your shop and we talk while looking at the design on a phone. Other areas by LINE / WhatsApp.",
+      "area1": "Hamamatsu",
+      "area2": "Kakegawa",
+      "area3": "Iwata",
+      "area4": "Fukuroi",
+      "areaVisit": " — in-person visits OK",
+      "areaNote": "Message me on LINE or WhatsApp and we'll set a visit day.",
+      "heroDemo": "I'll make a free demo for your business",
+      "incT": "What's included in ¥9,800/month (+ tax)",
+      "inc1": "Original design matched to your business (¥0 build fee, 12-month contract)",
+      "inc2": "Domain registration and management",
+      "inc3": "SSL (https) and server",
+      "inc4": "Text and photo updates up to 2x/month (just send them on LINE / WhatsApp)",
+      "inc5": "Booking and contact buttons: LINE, WhatsApp, and phone",
+      "inc6": "Map, opening hours, and closed days",
+      "inc7": "Link to your Instagram",
+      "inc8": "Consultations in Japanese and Portuguese (English website version optional)",
+      "inc9": "Quote simulator and free quote",
+      "quizK": "FREE DEMO",
+      "quizH": "Before you commit,<br>see a demo of your business.",
+      "quizLead": "Answer 3 questions and send. I'll make a demo page matched to your business, free and with no obligation. If you don't like it, just stop — no cost. I reply with the demo within a few business days.",
+      "quizQ1": "1. What type of business?",
+      "quizQ2": "2. Where is your business?",
+      "quizQ3": "3. What do you want most?",
+      "quizSumLabel": "Message to send (copy and paste into LINE)",
+      "quizCopy": "Copy message",
+      "quizLine": "Request a free demo on LINE",
+      "quizWa": "Send on WhatsApp",
+      "quizFoot": "* The demo is an example page, not a real case. It's free to make, and not signing up costs nothing.",
+      "cmpK": "COMPARISON",
+      "cmpH": "Compared with other ways to build",
+      "cmpLead": "Honest differences from DIY tools and typical agencies. Third-party prices are general estimates.",
+      "cmpColDiy": "DIY tools (Wix, Jimdo, etc.)",
+      "cmpColAgency": "Typical agency",
+      "cmpR1": "Upfront cost",
+      "cmpSb1": "¥0 build fee (monthly plan, 12 months) / one-time ¥50,000~ + tax",
+      "cmpDiy1": "¥0~ (if you build it yourself)",
+      "cmpAg1": "Several hundred thousand yen (estimate)",
+      "cmpR2": "Monthly cost",
+      "cmpSb2": "¥9,800 + tax (maintenance and updates included)",
+      "cmpDiy2": "About ¥1,000–¥3,000/month (estimate)",
+      "cmpAg2": "Maintenance is often charged separately",
+      "cmpR3": "Who builds it",
+      "cmpSb3": "A local person builds and updates it",
+      "cmpDiy3": "You do everything (text, photos, setup)",
+      "cmpAg3": "The agency does it (your contact may change)",
+      "cmpR4": "Languages",
+      "cmpSb4": "Consultations in Japanese and Portuguese; website in Japanese, Portuguese, or English (optional)",
+      "cmpDiy4": "Tools and support mainly in Japanese/English",
+      "cmpAg4": "Usually Japanese only",
+      "cmpR5": "In-person visits",
+      "cmpSb5": "Hamamatsu, Kakegawa, Iwata, Fukuroi: I visit your shop",
+      "cmpDiy5": "None",
+      "cmpAg5": "Usually online only",
+      "cmpR6": "Example before committing",
+      "cmpSb6": "A free demo of your business before any contract",
+      "cmpDiy6": "You try ready-made templates yourself",
+      "cmpAg6": "Design usually proposed after the quote",
+      "cmpFoot": "* Third-party prices and conditions are general estimates and vary by company and plan. Seven Byte's conditions are stated in the plans and FAQ on this page.",
+      "faq6q": "So how much is it over one year?",
+      "faq6a": "Monthly plan: ¥9,800 × 12 months = ¥117,600 (+ tax), with maintenance and updates included. One-time plan: ¥50,000~ (+ tax); with optional maintenance at ¥5,000~/month (+ tax), the first year comes to ¥110,000~ (+ tax). Any extra cost is confirmed beforehand in the free quote.",
+      "faq7q": "Who owns the site and domain?",
+      "faq7a": "On the one-time plan, they're your business's from the start, with domain and server in your name. On the monthly plan, the site and domain stay in Seven Byte's name until the 12 months are complete, then they're transferred to you. After that, you choose how to maintain them.",
+      "faq8q": "What happens after the 12 months?",
+      "faq8a": "The site and domain are handed over and stay yours. If you want updates and maintenance to continue, you can switch to the optional maintenance plan (¥5,000~/month + tax). Nothing automatically moves to a more expensive plan.",
+      "faq9q": "Is the free demo really free?",
+      "faq9a": "Yes. I make a demo page for your business at no cost and with no obligation. If you don't like it, we stop there and you pay nothing. The demo is labeled as an example, not a real case.",
+      "footer": "Seven Byte (Hamamatsu / Kakegawa / Iwata / Fukuroi) — websites for local businesses<br>Prices exclude tax. Monthly plan: 12-month contract.",
+      "privacyLink": "Privacy policy"
   };
   var els = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
   var JA = {};
@@ -945,22 +1291,26 @@ footer{padding:36px var(--pad-x) calc(132px + env(safe-area-inset-bottom));line-
   var optEls = Array.prototype.slice.call(document.querySelectorAll(".opt[data-pt]"));
   function setLang(lang){
     window.__lang = lang;
-    document.documentElement.lang = lang === "pt" ? "pt-BR" : "ja";
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : (lang === "en" ? "en" : "ja");
+    var dict = lang === "pt" ? PT : (lang === "en" ? EN : null);
     els.forEach(function(el){
       var k = el.getAttribute("data-i18n");
-      el.innerHTML = lang === "pt" && PT[k] ? PT[k] : JA[k];
+      el.innerHTML = dict && dict[k] ? dict[k] : JA[k];
     });
     optEls.forEach(function(b){
-      b.textContent = lang === "pt" ? b.getAttribute("data-pt") : b.getAttribute("data-value").replace("（サポート希望）","");
+      b.textContent = lang === "pt" ? b.getAttribute("data-pt") : (lang === "en" ? (b.getAttribute("data-en") || b.getAttribute("data-value")) : b.getAttribute("data-value").replace("（サポート希望）",""));
     });
     document.getElementById("langJa").setAttribute("aria-pressed", lang === "ja" ? "true" : "false");
     document.getElementById("langPt").setAttribute("aria-pressed", lang === "pt" ? "true" : "false");
+    document.getElementById("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
     if (window.__simCalc) window.__simCalc();
+    if (window.__quizCalc) window.__quizCalc();
   }
   window.__lang = "ja";
   window.__setLang = setLang;
   document.getElementById("langJa").addEventListener("click", function(){ setLang("ja"); });
   document.getElementById("langPt").addEventListener("click", function(){ setLang("pt"); });
+  document.getElementById("langEn").addEventListener("click", function(){ setLang("en"); });
 })();
 </script>
 
@@ -977,21 +1327,26 @@ footer{padding:36px var(--pad-x) calc(132px + env(safe-area-inset-bottom));line-
   }
   function calc(){
     var pt = window.__lang === "pt";
+    var en = window.__lang === "en";
     var up = BASE_UP, mo = BASE_MO;
-    var lines = [pt ? "[Seven Byte - pedido de orçamento gratuito]" : "【Seven Byte 無料見積もりの相談】"];
+    var lines = [en ? "[Seven Byte - free quote request]" : (pt ? "[Seven Byte - pedido de orçamento gratuito]" : "【Seven Byte 無料見積もりの相談】")];
     groups.forEach(function(group){
       var sel = selected(group);
       sel.forEach(function(btn){
         up += parseInt(btn.getAttribute("data-up") || "0", 10);
         mo += parseInt(btn.getAttribute("data-mo") || "0", 10);
       });
-      var values = sel.map(function(b){ return pt ? (b.getAttribute("data-pt") || b.getAttribute("data-value")) : b.getAttribute("data-value"); });
-      var label = pt ? (group.getAttribute("data-label-pt") || group.getAttribute("data-label")) : group.getAttribute("data-label");
-      lines.push(label + (pt ? ": " : "：") + (values.length ? values.join(pt ? ", " : "、") : (pt ? "nenhum" : "なし")));
+      var values = sel.map(function(b){ return en ? (b.getAttribute("data-en") || b.getAttribute("data-value")) : (pt ? (b.getAttribute("data-pt") || b.getAttribute("data-value")) : b.getAttribute("data-value")); });
+      var label = en ? (group.getAttribute("data-label-en") || group.getAttribute("data-label")) : (pt ? (group.getAttribute("data-label-pt") || group.getAttribute("data-label")) : group.getAttribute("data-label"));
+      lines.push(label + ((pt || en) ? ": " : "：") + (values.length ? values.join((pt || en) ? ", " : "、") : (en ? "none" : (pt ? "nenhum" : "なし"))));
     });
     document.getElementById("simUpfront").textContent = yen(up);
     document.getElementById("simMonthly").textContent = yen(mo);
-    if (pt){
+    if (en){
+      lines.push("Estimate (one-time): " + yen(up) + " + tax");
+      lines.push("Estimate (monthly): ¥0 build fee + " + yen(mo) + "/month + tax (12-month contract)");
+      lines.push("I'd like to confirm the exact price in a free quote.");
+    } else if (pt){
       lines.push("Estimativa (à vista): " + yen(up) + " + imposto");
       lines.push("Estimativa (mensal): criação ¥0 + " + yen(mo) + "/mês + imposto (contrato de 12 meses)");
       lines.push("Quero confirmar o valor exato no orçamento gratuito.");
@@ -1022,13 +1377,13 @@ footer{padding:36px var(--pad-x) calc(132px + env(safe-area-inset-bottom));line-
   });
   document.getElementById("simCopy").addEventListener("click", function(){
     var ta = document.getElementById("simSummary"), msg = document.getElementById("simCopyMsg");
-    function done(){ msg.textContent = window.__lang === "pt" ? "Copiado. Cole no LINE ou WhatsApp e envie." : "コピーしました。LINE / WhatsAppに貼って送ってください。"; }
+    function done(){ msg.textContent = window.__lang === "en" ? "Copied. Paste it into LINE or WhatsApp and send." : (window.__lang === "pt" ? "Copiado. Cole no LINE ou WhatsApp e envie." : "コピーしました。LINE / WhatsAppに貼って送ってください。"); }
     if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); msg.textContent = window.__lang === "pt" ? "Selecionado. Copie e cole no LINE ou WhatsApp." : "選択しました。コピーしてLINE / WhatsAppに貼ってください。"; });
+      navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); msg.textContent = window.__lang === "en" ? "Selected. Copy and paste it into LINE or WhatsApp." : (window.__lang === "pt" ? "Selecionado. Copie e cole no LINE ou WhatsApp." : "選択しました。コピーしてLINE / WhatsAppに貼ってください。"); });
     } else {
       ta.select();
       try { document.execCommand("copy"); done(); }
-      catch(e){ msg.textContent = window.__lang === "pt" ? "Selecionado. Copie e cole no LINE ou WhatsApp." : "選択しました。コピーしてLINE / WhatsAppに貼ってください。"; }
+      catch(e){ msg.textContent = window.__lang === "en" ? "Selected. Copy and paste it into LINE or WhatsApp." : (window.__lang === "pt" ? "Selecionado. Copie e cole no LINE ou WhatsApp." : "選択しました。コピーしてLINE / WhatsAppに貼ってください。"); }
     }
   });
   window.__simCalc = calc;
@@ -1050,6 +1405,53 @@ footer{padding:36px var(--pad-x) calc(132px + env(safe-area-inset-bottom));line-
       document.getElementById("simulator").scrollIntoView({behavior:"smooth"});
     });
   });
+  calc();
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var quiz = document.getElementById("quiz");
+  if (!quiz) return;
+  var groups = Array.prototype.slice.call(quiz.querySelectorAll(".sim-q"));
+  function calc(){
+    var pt = window.__lang === "pt";
+    var en = window.__lang === "en";
+    var lines = [en ? "[Seven Byte - free demo request]" : (pt ? "[Seven Byte - pedido de demo gratuita]" : "【Seven Byte 無料デモの申し込み】")];
+    groups.forEach(function(group){
+      var btn = group.querySelector('.opt[aria-pressed="true"]');
+      var label = en ? (group.getAttribute("data-label-en") || group.getAttribute("data-label")) : (pt ? (group.getAttribute("data-label-pt") || group.getAttribute("data-label")) : group.getAttribute("data-label"));
+      var value = btn ? (en ? (btn.getAttribute("data-en") || btn.getAttribute("data-value")) : (pt ? (btn.getAttribute("data-pt") || btn.getAttribute("data-value")) : btn.getAttribute("data-value"))) : "";
+      lines.push(label + ((pt || en) ? ": " : "：") + value);
+    });
+    lines.push(en ? "I'd like to see a free demo for my business, with no obligation." : (pt ? "Quero ver a demo grátis do meu negócio, sem compromisso." : "無料デモを見てみたいです。契約の義務がないことを確認しました。"));
+    var summary = lines.join("\n");
+    document.getElementById("quizSummary").value = summary;
+    var wa = document.getElementById("quizWa");
+    if (wa) wa.href = "https://wa.me/817022275634?text=" + encodeURIComponent(summary);
+  }
+  groups.forEach(function(group){
+    group.addEventListener("click", function(ev){
+      var btn = ev.target.closest(".opt");
+      if (!btn) return;
+      group.querySelectorAll(".opt").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      calc();
+    });
+  });
+  document.getElementById("quizCopy").addEventListener("click", function(){
+    var ta = document.getElementById("quizSummary"), msg = document.getElementById("quizCopyMsg");
+    function done(){ msg.textContent = window.__lang === "en" ? "Copied. Paste it into LINE and send." : (window.__lang === "pt" ? "Copiado. Cole no LINE e envie." : "コピーしました。LINEに貼って送ってください。"); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); msg.textContent = window.__lang === "en" ? "Selected. Copy and paste it into LINE." : (window.__lang === "pt" ? "Selecionado. Copie e cole no LINE." : "選択しました。コピーしてLINEに貼ってください。"); });
+    } else {
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ msg.textContent = window.__lang === "en" ? "Selected. Copy and paste it into LINE." : (window.__lang === "pt" ? "Selecionado. Copie e cole no LINE." : "選択しました。コピーしてLINEに貼ってください。"); }
+    }
+  });
+  window.__quizCalc = calc;
   calc();
 })();
 </script>
