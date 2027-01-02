@@ -18,123 +18,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch landing page source
+      - uses: actions/checkout@v4
+      - name: Assemble site from this repo
         run: |
-          git clone --depth 1 --branch cursor/keep-landing-only-ba08 https://github.com/Yurei659/seven-byte.git /tmp/landing-src
           mkdir -p dist
-          cp /tmp/landing-src/public/landing/index.html dist/index.html
-          cp /tmp/landing-src/public/favicon.ico dist/favicon.ico || true
+          cp index.html dist/index.html
+          cp og.jpg dist/og.jpg || true
           echo "sevenbyte.jp" > dist/CNAME
           touch dist/.nojekyll
-          printf "User-agent: *\nAllow: /\n" > dist/robots.txt
-      - name: Configure LINE link
-        run: |
-          python3 - <<'PY'
-          import pathlib, re
-          p = pathlib.Path('dist/index.html')
-          s = p.read_text()
-          line = 'https://line.me/ti/p/zKg6jYTNEc'
-          pat = re.compile(r'<a href="https://wa\.me/817022275634"[^>]*>.*?</a>', re.S)
-          out = []
-          last = 0
-          for m in pat.finditer(s):
-              tag = m.group(0)
-              out.append(s[last:m.end()])
-              if 'flex-1' in tag:
-                  out.append(f'\n      <a href="{line}" target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 items-center justify-center rounded-xl bg-linegreen px-3 py-3 text-sm font-semibold text-white">LINE</a>')
-              elif 'px-6' in tag:
-                  out.append(f'\n            <a href="{line}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl bg-linegreen px-6 py-3.5 text-sm font-semibold text-white transition hover:brightness-95">LINEで相談</a>')
-              last = m.end()
-          out.append(s[last:])
-          s = ''.join(out)
-          s = s.replace('<button id="lineBtn" type="button"', f'<a id="lineBtn" href="{line}" target="_blank" rel="noopener noreferrer"', 1)
-          s = re.sub(r'(<span data-i18n="btnLine">)LINE用にコピー(</span>\s*)</button>', r'\g<1>LINEで相談する\g<2></a>', s, count=1)
-          for a,b in [("btnLine: 'LINE用にコピー'","btnLine: 'LINEで相談する'"),("btnLine: 'Copiar para LINE'","btnLine: 'Falar no LINE'"),("btnLine: 'Copy for LINE'","btnLine: 'Chat on LINE'"),("lineHint: 'LINE: 070-2227-5634 に貼り付けて送信'","lineHint: 'LINEが開きます。そのままご相談ください'"),("lineHint: 'Cole e envie no LINE: 070-2227-5634'","lineHint: 'Abre o LINE para conversar'"),("lineHint: 'Paste and send on LINE: 070-2227-5634'","lineHint: 'Opens LINE to chat'"),('>LINE: 070-2227-5634 に貼り付けて送信<','>LINEが開きます。そのままご相談ください<')]:
-              s = s.replace(a,b)
-          p.write_text(s)
-          print('LINE links:', s.count(line))
-          PY
-      - name: Fix critical honesty and SEO items
-        run: |
-          curl -fsSL https://raw.githubusercontent.com/yurei-cyber/seven-byte/main/public/images/workshop-hero.jpg -o dist/og.jpg
-          python3 - <<'PY'
-          import pathlib
-          p=pathlib.Path('dist/index.html'); s=p.read_text()
-          R=[
-          ('>40+<','>浜松<'),('>JP/PT/EN<','>JP/PT<'),
-          ('var WEEKLY_SLOTS_LEFT = 2;','var WEEKLY_SLOTS_LEFT = 0;'),
-          ('<span data-i18n-slots>','<span data-i18n-slots style="display:none">'),
-          ('<p class="mt-5 text-xs text-white/45" data-i18n-slots>','<p class="mt-5 text-xs text-white/45" data-i18n-slots style="display:none">'),
-          ('15分ヒアリング予約','LINE / WhatsAppで相談'),
-          ("bookingCta: 'Agendar briefing 15 min'","bookingCta: 'Falar no LINE / WhatsApp'"),
-          ("bookingCta: 'Book 15-min briefing'","bookingCta: 'Chat on LINE / WhatsApp'"),
-          ("statSites: '公開サイト / LP'","statSites: '拠点・訪問対応エリア'"),
-          ("statSites: 'Sites / LPs no ar'","statSites: 'Base e área de visita'"),
-          ("statSites: 'Sites / LPs launched'","statSites: 'Based in / visit area'"),
-          ("statLang: '地元＋国際のお客様対応'","statLang: '日本語・ポルトガル語対応'"),
-          ("statLang: 'Clientes locais e internacionais'","statLang: 'Atendimento em japonês e português'"),
-          ("statLang: 'Local + international customers'","statLang: 'Japanese / Portuguese support'"),
-          ("t1Quote: '「車検の問い合わせがLINEで増えた。スマホでも見やすくて助かります。」'","t1Quote: '浜松の美容サロン向けに、メニュー・料金・予約導線をスマホで見やすく整理したサイトを公開中です。'"),
-          ("t1Name: '高橋様 · 浜松市 車検整備'","t1Name: '実例 · Shalom Nails Spa（浜松）'"),
-          ("t2Quote: '「日・葡・英で切り替えできるので、外国人のお客様にも説明しやすい。」'","t2Quote: '車検・整備工場向けデモで、料金表とLINE導線の置き方をそのまま確認できます。'"),
-          ("t2Name: 'Oliveira様 · 磐田市 美容サロン'","t2Name: 'デモ · 車検・整備工場'"),
-          ("t3Quote: '「見積シミュレーター付きで、相談の質が上がった。納品も早かった。」'","t3Quote: 'このページのシミュレーター自体が実物です。選ぶだけで概算がLINE / WhatsAppに送れます。'"),
-          ("t3Name: '鈴木様 · 静岡県 住宅リフォーム'","t3Name: '実演 · 見積シミュレーター'"),
-          ("t1Quote: '“Aumentaram os contatos de shaken pelo LINE. No celular ficou bem claro.”'","t1Quote: 'Site no ar para um salão em Hamamatsu, com menu, preços e caminho de reserva claros no celular.'"),
-          ("t1Name: 'Takahashi · Oficina / shaken, Hamamatsu'","t1Name: 'Caso real · Shalom Nails Spa (Hamamatsu)'"),
-          ("t2Quote: '“Com JP/PT/EN, fica fácil explicar para clientes estrangeiros.”'","t2Quote: 'Demo para oficina de shaken mostrando tabela de preços e botão de LINE na primeira tela.'"),
-          ("t2Name: 'Oliveira · Salão, Iwata'","t2Name: 'Demo · Oficina / shaken'"),
-          ("t3Quote: '“O simulador melhorou a qualidade dos orçamentos. Entrega rápida.”'","t3Quote: 'O simulador desta página é o produto real: escolhe e a estimativa vai pro LINE / WhatsApp.'"),
-          ("t3Name: 'Suzuki · Reformas, Shizuoka'","t3Name: 'Demonstração · Simulador de orçamento'"),
-          ("t1Quote: '“Shaken inquiries increased on LINE. Much clearer on mobile.”'","t1Quote: 'Live site for a Hamamatsu beauty salon, with menu, prices and booking path clear on mobile.'"),
-          ("t1Name: 'Takahashi · Auto shop, Hamamatsu'","t1Name: 'Real case · Shalom Nails Spa (Hamamatsu)'"),
-          ("t2Quote: '“JP/PT/EN switching makes it easy with international clients.”'","t2Quote: 'Auto-shop demo showing price table and LINE contact on the first screen.'"),
-          ("t2Name: 'Oliveira · Beauty salon, Iwata'","t2Name: 'Demo · Auto shop / shaken'"),
-          ("t3Quote: '“The quote simulator improved lead quality. Fast delivery too.”'","t3Quote: 'The simulator on this page is the real product: pick options and send the estimate to LINE / WhatsApp.'"),
-          ("t3Name: 'Suzuki · Home remodeling, Shizuoka'","t3Name: 'Live demo · Quote simulator'"),
-          ('※内容・ページ構成により変動します。お見積もりは無料です。','※表示価格は税別です。内容・ページ構成により変動します。お見積もりは無料です。'),
-          ('※O valor varia conforme o conteúdo e a estrutura das páginas. Orçamento gratuito.','※Preços sem imposto (税別). O valor varia conforme o escopo. Orçamento gratuito.'),
-          ('※Prices vary by content and page structure. Quotes are free.','※Prices exclude tax. Final price varies by scope. Quotes are free.'),
-          ]
-          for a,b in R:
-              s=s.replace(a,b)
-          s=s.replace('>公開サイト / LP<','>拠点・訪問対応エリア<').replace('>地元＋国際のお客様対応<','>日本語・ポルトガル語対応<')
-          s=s.replace('「車検の問い合わせがLINEで増えた。スマホでも見やすくて助かります。」','浜松の美容サロン向けに、メニュー・料金・予約導線をスマホで見やすく整理したサイトを公開中です。')
-          s=s.replace('高橋様 · 浜松市 車検整備','実例 · Shalom Nails Spa（浜松）')
-          s=s.replace('「日・葡・英で切り替えできるので、外国人のお客様にも説明しやすい。」','車検・整備工場向けデモで、料金表とLINE導線の置き方をそのまま確認できます。')
-          s=s.replace('Oliveira様 · 磐田市 美容サロン','デモ · 車検・整備工場')
-          s=s.replace('「見積シミュレーター付きで、相談の質が上がった。納品も早かった。」','このページのシミュレーター自体が実物です。選ぶだけで概算がLINE / WhatsAppに送れます。')
-          s=s.replace('鈴木様 · 静岡県 住宅リフォーム','実演 · 見積シミュレーター')
-          og='<meta property="og:locale" content="ja_JP" />'
-          s=s.replace(og, og+'\n  <meta property="og:url" content="https://sevenbyte.jp/" />\n  <meta property="og:image" content="https://sevenbyte.jp/og.jpg" />\n  <link rel="canonical" href="https://sevenbyte.jp/" />',1)
-          p.write_text(s)
-          print('fake left:', any(x in s for x in ['40+','高橋様','Oliveira様','鈴木様']))
-          PY
-      - name: Sales improvements package
-        run: |
-          python3 - <<'PY'
-          import pathlib, re
-          p=pathlib.Path('dist/index.html'); s=p.read_text()
-          s=re.sub(r'(<footer class="mt-4 text-sm font-semibold text-ink" data-i18n="t1Name">.*?</footer>)', r'\1\n            <a href="https://yurei-cyber.github.io/shalom-nails/" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex text-sm font-semibold text-royal hover:underline">サイトを見る →</a>', s, count=1, flags=re.S)
-          s=s.replace('任意の保守プランのみ別途となります。','任意の保守プラン（月額¥5,000〜¥15,000・税別）のみ別途となります。')
-          s=s.replace('planos opcionais de suporte ficam à parte','plano opcional de manutenção (¥5.000–¥15.000/mês, sem imposto) fica à parte')
-          s=s.replace('optional support plans are separate','optional maintenance plan (¥5,000–¥15,000/month, excl. tax) is separate')
-          s=s.replace('<p class="text-sm text-slateText/50">© 2026 Seven Byte. All rights reserved.</p>', '<div class="text-sm text-slateText/50"><p>Seven Byte（個人事業主）· 浜松・掛川・袋井エリア対応</p><p class="mt-1"><a class="hover:underline" href="/privacy.html">プライバシーポリシー</a> · © 2026 Seven Byte</p></div>',1)
-          p.write_text(s)
-          print('shalom', 'shalom-nails' in s, 'privacy', '/privacy.html' in s)
-          PY
-          cat > dist/privacy.html <<'HTML'
-          <!DOCTYPE html>
-          <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <title>プライバシーポリシー | Seven Byte</title></head>
-          <body style="font-family:sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.8;color:#1e293b">
-          <h1>プライバシーポリシー</h1>
-          <p>Seven Byte（個人事業主、浜松・掛川・袋井エリア）は、お問い合わせの際にご提供いただく氏名・連絡先・ご相談内容を、お見積もりとご連絡の目的にのみ使用します。</p>
-          <p>取得した情報を、本人の同意なく第三者に提供することはありません。LINE・WhatsAppでのやり取りは各サービスの規約に基づきます。</p>
-          <p>お問い合わせ: 電話 / WhatsApp 070-2227-5634</p>
-          <p><a href="/">← Seven Byte トップへ戻る</a></p>
-          </body></html>
-          HTML
+          printf "User-agent: *\nAllow: /\nSitemap: https://sevenbyte.jp/sitemap.xml\n" > dist/robots.txt
           cat > dist/sitemap.xml <<'XML'
           <?xml version="1.0" encoding="UTF-8"?>
           <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -142,8 +34,19 @@ jobs:
             <url><loc>https://sevenbyte.jp/privacy.html</loc></url>
           </urlset>
           XML
-          echo "Sitemap: https://sevenbyte.jp/sitemap.xml" >> dist/robots.txt
-      - name: Install Cloudflare Web Analytics
+          cat > dist/privacy.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>プライバシーポリシー | Seven Byte</title></head>
+          <body style="font-family:sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.8;color:#1e293b">
+          <h1>プライバシーポリシー</h1>
+          <p>Seven Byte（個人事業主、浜松・掛川・磐田・袋井エリア）は、お問い合わせの際にご提供いただく氏名・連絡先・ご相談内容を、お見積もりとご連絡の目的にのみ使用します。</p>
+          <p>取得した情報を、本人の同意なく第三者に提供することはありません。LINE・WhatsAppでのやり取りは各サービスの規約に基づきます。</p>
+          <p>お問い合わせ: 電話 / WhatsApp 070-2227-5634</p>
+          <p><a href="/">← Seven Byte トップへ戻る</a></p>
+          </body></html>
+          HTML
+      - name: Install Cloudflare Web Analytics and Search Console verification
         run: |
           python3 - <<'PY'
           import pathlib
@@ -151,19 +54,11 @@ jobs:
           snippet="""<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bffd3fba321f4a04afc5953e3a8accc1"}'></script><!-- End Cloudflare Web Analytics -->"""
           if 'cloudflareinsights' not in s:
               s=s.replace('</body>', snippet+'\n</body>',1)
-          p.write_text(s)
-          print('analytics installed:', 'bffd3fba321f4a04afc5953e3a8accc1' in s)
-          PY
-      - name: Install Google Search Console verification
-        run: |
-          python3 - <<'PY'
-          import pathlib
-          p=pathlib.Path('dist/index.html'); s=p.read_text()
           tag='<meta name="google-site-verification" content="lElbrFPHHBQUhTE8k46TCoFL0O58XHJ9ttqmu4yvw9o" />'
           if 'google-site-verification' not in s:
               s=s.replace('</head>', '  '+tag+'\n</head>',1)
           p.write_text(s)
-          print('gsc tag installed:', 'lElbrFPHHBQUhTE8k46TCoFL0O58XHJ9ttqmu4yvw9o' in s)
+          print('analytics:', 'cloudflareinsights' in s, '| gsc:', 'google-site-verification' in s)
           PY
       - uses: actions/upload-pages-artifact@v3
         with:
